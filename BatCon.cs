@@ -198,7 +198,7 @@ public static class Program
             {
                 oLaunch.sourcePick = "folder";
                 TextBox tbSource = oLaunch.addSourceBand(sSource,
-                    "One or more files, folders or wildcard patterns such as *.pdf, separated by spaces, each in quotes if it has a space. A folder means every file in it.",
+                    "One or more files, folders or wildcard patterns such as *.pdf, separated by semicolons or new lines, typed as they are, no quotes needed. A folder means every file in it.",
                     "");
 
                 // BatCon's own choice: what to convert to.
@@ -332,7 +332,7 @@ public static class Program
                 Console.WriteLine("Name the files to list formats for, such as: batcon \"C:\\Reports\\*.pdf\" /list");
                 return 1;
             }
-            string sListed = string.Join(" ", lsSources.ConvertAll(delegate(string sPath) { return sPath.IndexOf(' ') >= 0 ? "\"" + sPath + "\"" : sPath; }).ToArray());
+            string sListed = Sources.join(lsSources);
             string[] aLabels;
             targetsFor(sListed, out aLabels);
             if (aLabels.Length == 0) { Console.WriteLine(sNoTarget); return 1; }

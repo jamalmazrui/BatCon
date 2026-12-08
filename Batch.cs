@@ -25,23 +25,12 @@ public static class Batch
         return iCount + " " + sNoun + (iCount == 1 ? "" : "s");
     }
 
-    // tokens: the paths in a Source files box, split on spaces outside quotes.
+    // tokens: the paths in a Source files box, by the kit's Sources rules.
     public static List<string> tokens(string sText)
     {
-        List<string> lsPaths = new List<string>();
-        StringBuilder sbPath = new StringBuilder();
-        bool bQuoted = false;
-        foreach (char cChar in sText ?? "")
-        {
-            if (cChar == '"') { bQuoted = !bQuoted; continue; }
-            if (char.IsWhiteSpace(cChar) && !bQuoted)
-            {
-                if (sbPath.Length > 0) { lsPaths.Add(sbPath.ToString()); sbPath.Length = 0; }
-            }
-            else sbPath.Append(cChar);
-        }
-        if (sbPath.Length > 0) lsPaths.Add(sbPath.ToString());
-        return lsPaths;
+        // THE KIT'S RULES (kit 1.422.0, 8 December 2026): sources separated by new lines or semicolons, typed verbatim
+        // with no quotes needed, an older space-separated box still read, each @list replaced by its lines.
+        return Sources.items(sText);
     }
 
     // discover: every file the kit can convert, from files, folders and patterns.

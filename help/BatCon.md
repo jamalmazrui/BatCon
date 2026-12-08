@@ -20,7 +20,7 @@ The Target format list offers only the formats every file in Source paths can be
 
 BatCon's dialog is the one every Homer launch app shows, with the same names and the same Alt letters in each. It is in rows called bands, and Tab moves through them in this order:
 
-- **Source paths (Alt+S):** the files to convert. It starts at your Documents folder. Type one or more files, folders or patterns such as `*.docx`, putting quotes around any with a space. A folder means the files in it, not the folders inside it.
+- **Source paths (Alt+S):** the files to convert. It starts at your Documents folder. Type one or more files, folders or patterns such as `*.docx`. A folder means the files in it, not the folders inside it. Separate several with semicolons, or put one to a line. Type each as it is: a path with spaces needs no quotes, though quotes still work. An older list separated by spaces still works when every word is a source on its own. Start a line with @ to name a text file that lists sources, one to a line.
 - **Browse local source (Alt+B):** picks a folder of files with a standard Browse for Folder dialog. It opens where Source paths points, or else in Documents.
 - **Target format (Alt+T):** the format to convert to, in alphabetical order by name, such as "Markdown document (md)".
 - **Output directory (Alt+O):** where the results go. It follows Source paths -- the folder itself, or the folder of a single file or pattern -- until you choose another. Blank means each result goes beside its source.

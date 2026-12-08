@@ -22,7 +22,7 @@ Commands in alphabetical order.
 - **OK**, Control+Enter or Enter -- Start the batch: Control+Enter from any control, Enter from any but a button.
 - **Open BatCon**, Alt+Control+B -- Open the BatCon dialog from anywhere in Windows, with its desktop shortcut.
 - **Output directory**, Alt+O -- Type where each converted file is written; blank means beside its source.
-- **Source paths**, Alt+S -- Type the files, folders or wildcard patterns such as *.pdf to convert, separated by spaces, each in quotes if it has a space; a folder means every file in it.
+- **Source paths**, Alt+S -- Type the files, folders or wildcard patterns such as *.pdf to convert, separated by semicolons or new lines, typed as they are, no quotes needed; a folder means every file in it.
 - **Target format**, Alt+T -- Pick the format to convert to, from those every file in the source can become; the list changes when the source does.
 - **Use configuration**, Alt+U -- Load the saved settings at startup, and save them when you press OK.
 - **View output directory**, Alt+V -- Open the output directory in File Explorer when the run is done.
@@ -44,7 +44,7 @@ Keys in order of how many are pressed together, then alphabetically.
 - **Alt+F** -- Force replacements: Do the work again for a source whose result is already there, replacing the old result once the new one is complete.
 - **Alt+H** -- Help: List each field with its tip, the dialog keys, where the logs are kept, and the version check.
 - **Alt+O** -- Output directory: Type where each converted file is written; blank means beside its source.
-- **Alt+S** -- Source paths: Type the files, folders or wildcard patterns such as *.pdf to convert, separated by spaces, each in quotes if it has a space; a folder means every file in it.
+- **Alt+S** -- Source paths: Type the files, folders or wildcard patterns such as *.pdf to convert, separated by semicolons or new lines, typed as they are, no quotes needed; a folder means every file in it.
 - **Alt+T** -- Target format: Pick the format to convert to, from those every file in the source can become; the list changes when the source does.
 - **Alt+U** -- Use configuration: Load the saved settings at startup, and save them when you press OK.
 - **Alt+V** -- View output directory: Open the output directory in File Explorer when the run is done.
