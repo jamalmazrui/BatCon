@@ -188,6 +188,25 @@ public static class Program
         return true;
     }
 
+    // firstSourceFile: the first file the source names -- a file, or the first file in a folder -- for describing what
+    // a target format makes from it; "" when there is none yet.
+    private static string firstSourceFile(string sSourceText)
+    {
+        try
+        {
+            foreach (string sRaw in (sSourceText ?? "").Split(new char[] { ';', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                string sOne = sRaw.Trim().Trim('"');
+                if (sOne.Length == 0) continue;
+                if (System.IO.File.Exists(sOne)) return sOne;
+                if (System.IO.Directory.Exists(sOne))
+                    foreach (string sFile in System.IO.Directory.GetFiles(sOne)) return sFile;
+            }
+        }
+        catch (Exception) { }
+        return "";
+    }
+
     private static int runFromDialog()
     {
         string[] aLabels, aTargets;
@@ -208,6 +227,11 @@ public static class Program
                 List<string> lsShown = new List<string>(aLabels.Length > 0 ? aLabels : new string[] { sNoTarget });
                 ListBox lbTarget = oLaunch.dialog.addPickBox("&Target format:", lsShown, iTarget >= 0 ? aLabels[iTarget] : lsShown[0],
                     "The formats every file in the source can become. It changes when the source does.");
+                // SHIFT+F1 ON A FORMAT (10 December 2026): what it makes and the tools the kit tries in order, for the
+                // first file of the source as it stands when the key is pressed.
+                Homer.LbcHints.setItemDescriber(lbTarget, delegate(string sItem) {
+                    return Homer.Conversion.targetHint(firstSourceFile(tbSource.Text), sItem);
+                });
                 oLaunch.dialog.endBand();
 
                 TextBox tbOutput = oLaunch.addOutputBand(sOutput,

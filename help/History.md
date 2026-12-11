@@ -1,5 +1,9 @@
 ﻿# BatCon History
 
+## 10 December 2026, night -- Shift+F1 on a target format
+
+- **Shift+F1 on a target format says what it makes,** and the tools tried in order, for the first file of the source, such as "Makes a Word document, a .docx file, from each file, with Pandoc, or if that fails LibreOffice." BatCon needs HomerDev 1.441.0 to build.
+
 ## 8 December 2026, late morning -- Sources typed as they are
 
 - **Source paths reads the same way in every Homer launch app.** Separate several sources with semicolons, or put one to a line, and type each as it is: a path with spaces needs no quotes, though quotes still work. A list separated by spaces, as older versions saved it, still works when every word is a source. A folder means its files, @ and a file names a list of sources, one to a line, and Browse local source writes its picks separated by semicolons.
