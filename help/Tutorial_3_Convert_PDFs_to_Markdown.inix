@@ -31,7 +31,7 @@ Hear=Output directory: edit, C colon backslash Reports
 
 [step]
 Say=Alt plus T, Tango, for Target format. Markdown document may already be chosen; if not, press M to jump to it.
-Key=Alt+T
+Before=Alt+T
 Key=M
 Hear=Markdown document (md)
 
@@ -66,7 +66,7 @@ Say=A folder means the files in it, not the folders inside it. To take in PDFs f
 
 [step]
 Say=A web page is the other good target for reading. Pick Web page in Target format, Alt plus T and the letter W, and each PDF becomes a page with the same headings, which a browser's heading keys move through.
-Key=Alt+T
+Before=Alt+T
 Key=W
 Hear=Web page (htm)
 

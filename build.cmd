@@ -59,7 +59,7 @@ set "progFiles=%ProgramFiles%"
 
 rem ---- SETTINGS: the part an app edits -------------------------------
 rem The oldest kit with everything this build uses.
-set "kitNeeded=1.422.0"
+set "kitNeeded=1.469.0"
 rem The number to start from when version.txt is missing. A newer release
 rem tag, if the repository has one, wins. It is also a floor: a version.txt
 rem holding less is raised to it.
@@ -91,7 +91,7 @@ rem The kit tools this app uses, refreshed into scripts\ on every build.
 rem Name each; add one the day it is used (installCommon.cmd for install
 rem scripts written in cmd, buildTutorials and its fellows once a walk exists,
 rem post.cmd and post.ps1 once the app publishes a page).
-set "kitTools=buildTutorials.cmd buildTutorials.ps1 check.cmd check.py checkTutorial.cmd checkTutorial.py createRepo.cmd fixEncoding.cmd fixEncoding.py getPdfPig.cmd getPdfPig.ps1 installCommon.cmd installFfmpeg.cmd installPandoc.cmd installPdfTools.cmd installScreenReaderSupport.cmd installWhisper.cmd kind.cmd kind.py makeTutorials.cmd makeTutorials.py push.cmd release.cmd release.ps1 tidy.cmd tidy.py unpushed.cmd unpushed.py"
+set "kitTools=buildTutorials.cmd buildTutorials.ps1 check.cmd check.py checkTutorial.cmd checkTutorial.py createRepo.cmd fixEncoding.cmd fixEncoding.py getPdfPig.cmd getPdfPig.ps1 installCalibre.cmd installCommon.cmd installFfmpeg.cmd installPandoc.cmd installPdfTools.cmd installScreenReaderSupport.cmd installWhisper.cmd kind.cmd kind.py makeTutorials.cmd makeTutorials.py push.cmd release.cmd release.ps1 tidy.cmd tidy.py unpushed.cmd unpushed.py"
 set "useDocs=1"
 set "useInstaller=1"
 set "useVersionSteps=1"

@@ -313,6 +313,13 @@ public static class Program
     {
         List<string> lsSources = new List<string>();
         bool bList = false;
+        // KEYLINE'S WORDS (13 December 2026). Jamal's KeyLine toolkit named each conversion by its two types with 2 for
+        // "to": pdf2htm converted *.pdf in the current folder, and 2htm converted every file there. BatCon takes the same
+        // word in place of -t, so batcon pdf2htm, or batcon 2htm chapter*.*, works as KeyLine did, and batcon /commands
+        // makes a pdf2htm command, and the rest, that runs it. sWordSource is the type the word names before the 2, ""
+        // for every type; bWord says a word was given.
+        string sWordSource = "", sWordTarget = "";
+        bool bWord = false;
         // USE CONFIGURATION FIRST, wherever it is written, so the switches after it can
         // still change any setting it loads.
         foreach (string sArgument in aArguments)
@@ -333,6 +340,7 @@ public static class Program
             else if (sSwitch == "view-output-directory" || sSwitch == "view-output" || sSwitch == "view" || sSwitch == "v") bViewOutput = true;
             else if (sSwitch == "use-configuration" || sSwitch == "u") { }
             else if (sSwitch == "list") bList = true;
+            else if (sSwitch == "commands") return writeCommands();
             else if (sSwitch == "default-settings" || sSwitch == "defaults" || sSwitch == "d")
             {
                 try { if (File.Exists(settingsPath())) File.Delete(settingsPath()); } catch (Exception) { }
@@ -345,8 +353,17 @@ public static class Program
                 Log.error("Unknown switch: " + sArgument);
                 return 1;
             }
+            else if (!bWord && isConversionWord(sArgument, out sWordSource, out sWordTarget))
+            {
+                bWord = true;
+                sTarget = sWordTarget;
+                Log.info("Conversion word " + sArgument + ": " + (sWordSource == "" ? "every type" : sWordSource) + " to " + sTarget);
+            }
             else lsSources.Add(sArgument);
         }
+        // AS KEYLINE DID, A WORD ALONE WORKS ON THE CURRENT FOLDER: *.pdf for pdf2htm, every file for 2htm.
+        if (bWord && lsSources.Count == 0)
+            lsSources.Add(Path.Combine(Directory.GetCurrentDirectory(), sWordSource == "" ? "*.*" : "*." + sWordSource));
         if (bList)
         {
             // The formats the named sources can become. A command says everything it needs, so with no source named it
@@ -475,6 +492,76 @@ public static class Program
         return (iFailed > 0 || bCancelled || iProblemsBefore > 0) ? 3 : 0;
     }
 
+    // isConversionWord: true for a KeyLine-style word such as pdf2htm or 2htm, whose target is a type the kit makes, and
+    // which is not the name of a file or folder here. sFrom is the type before the 2, "" for every type; sTo the type after.
+    private static bool isConversionWord(string sArgument, out string sFrom, out string sTo)
+    {
+        sFrom = "";
+        sTo = "";
+        if (String.IsNullOrEmpty(sArgument) || File.Exists(sArgument) || Directory.Exists(sArgument)) return false;
+        System.Text.RegularExpressions.Match oMatch = System.Text.RegularExpressions.Regex.Match(sArgument.ToLowerInvariant(), @"^([a-z0-9]*?)2([a-z0-9]+)$");
+        if (!oMatch.Success) return false;
+        sTo = Conversion.typeOf(oMatch.Groups[2].Value);
+        bool bKnown = false;
+        foreach (string sRoute in Conversion.routeNames()) if (sRoute.EndsWith("2" + sTo, StringComparison.OrdinalIgnoreCase)) { bKnown = true; break; }
+        if (!bKnown) { sTo = ""; return false; }
+        sFrom = Conversion.typeOf(oMatch.Groups[1].Value);
+        return true;
+    }
+
+    // writeCommands: /commands, KeyLine's commands again (13 December 2026). One small .cmd file for every conversion
+    // the kit's table names (pdf2htm.cmd, docx2md.cmd, ...) and one for every target alone (2htm.cmd, 2docx.cmd, ...),
+    // each running this BatCon with its own name and whatever follows it, in %LOCALAPPDATA%\BatCon\commands, which is
+    // put on your own PATH. A new command prompt then takes pdf2htm, or 2htm chapter*.*, as KeyLine did. Running it
+    // again rewrites them, so a new BatCon's new conversions are added. A pair the table does not name, such as
+    // pdf2xlsx, still works as batcon pdf2xlsx.
+    private static int writeCommands()
+    {
+        string sFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), sAppName, "commands");
+        string sExe = Application.ExecutablePath;
+        int iWritten = 0;
+        try
+        {
+            Directory.CreateDirectory(sFolder);
+            List<string> lsWords = new List<string>();
+            HashSet<string> hsTargets = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string sRoute in Conversion.routeNames())
+            {
+                string sFrom, sTo;
+                if (!isConversionWord(sRoute, out sFrom, out sTo)) continue;
+                if (!Conversion.isOfferedTarget(sTo)) continue;
+                lsWords.Add(sRoute.ToLowerInvariant());
+                hsTargets.Add(sTo);
+            }
+            foreach (string sTo in hsTargets) lsWords.Add("2" + sTo);
+            foreach (string sWord in lsWords)
+            {
+                string sText = "@echo off\r\nrem " + sWord + ".cmd -- made by batcon /commands: " + sWord + " as KeyLine had it, run by BatCon.\r\n"
+                    + "\"" + sExe + "\" " + sWord + " %*\r\n";
+                File.WriteAllText(Path.Combine(sFolder, sWord + ".cmd"), sText, new UTF8Encoding(false));
+                iWritten++;
+            }
+            Log.info("commands: " + iWritten + " written to " + sFolder);
+            string sPath = Environment.GetEnvironmentVariable("Path", EnvironmentVariableTarget.User) ?? "";
+            bool bOnPath = false;
+            foreach (string sPart in sPath.Split(';')) if (String.Equals(sPart.Trim().TrimEnd('\\'), sFolder, StringComparison.OrdinalIgnoreCase)) bOnPath = true;
+            if (!bOnPath)
+            {
+                Environment.SetEnvironmentVariable("Path", sPath.TrimEnd(';') + (sPath.Trim().Length > 0 ? ";" : "") + sFolder, EnvironmentVariableTarget.User);
+                Log.info("commands: " + sFolder + " added to the user's Path");
+            }
+            Console.WriteLine(iWritten + (iWritten == 1 ? " command" : " commands") + " written to " + sFolder + (bOnPath ? "." : ", which is now on your Path."));
+            Console.WriteLine("Open a new command prompt and type one, such as pdf2htm, or 2htm chapter*.*");
+            return 0;
+        }
+        catch (Exception oError)
+        {
+            Log.exception(oError);
+            Console.WriteLine("The commands could not all be written: " + oError.Message);
+            return 3;
+        }
+    }
+
     private static string helpText()
     {
         StringBuilder sbText = new StringBuilder();
@@ -483,6 +570,9 @@ public static class Program
         sbText.AppendLine("  batcon                          the dialog");
         sbText.AppendLine("  batcon <paths> -t <format> [-o <folder>] [-f] [-u] [-v]");
         sbText.AppendLine("  batcon files /list              the formats every one of the files can become");
+        sbText.AppendLine("  batcon pdf2htm [<paths>]        KeyLine's words: *.pdf here, or the paths named, to htm");
+        sbText.AppendLine("  batcon 2htm [<paths>]           every file here, or the paths named, to htm");
+        sbText.AppendLine("  batcon /commands                makes pdf2htm, 2htm and the rest as commands on your Path");
         sbText.AppendLine("  batcon -d                       settings back to their defaults");
         sbText.AppendLine("  batcon -h");
         sbText.AppendLine("");

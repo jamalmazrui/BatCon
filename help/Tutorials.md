@@ -300,7 +300,7 @@ Screen reader:
 
 - Output directory: edit, C colon backslash Reports
 
-### Step 6: Alt+T
+### Step 6: M
 
 Alt plus T, Tango, for Target format. Markdown document may already be chosen; if not, press M to jump to it.
 
@@ -352,7 +352,7 @@ The reader says nothing as the window closes.
 
 A folder means the files in it, not the folders inside it. To take in PDFs from another folder as well, add it to Source paths, with a space between the two.
 
-### Step 14: Alt+T
+### Step 14: W
 
 A web page is the other good target for reading. Pick Web page in Target format, Alt plus T and the letter W, and each PDF becomes a page with the same headings, which a browser's heading keys move through.
 
@@ -402,7 +402,7 @@ Screen reader:
 
 - Output directory: edit, C colon backslash Data
 
-### Step 5: Alt+T
+### Step 5: E
 
 Alt plus T, Tango, goes to Target format. The list is in alphabetical order, so the letter E lands first on EPUB book, and E again on Excel workbook.
 

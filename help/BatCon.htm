@@ -334,6 +334,44 @@ files can become, and converts nothing. With no files named, it says how
 to name them.</li>
 <li><strong>-h, –help:</strong> prints the usage.</li>
 </ul>
+<h3 id="short-commands-as-keyline-had-them">Short commands, as KeyLine
+had them</h3>
+<p>You can also name a conversion with one word: the two formats joined
+by the digit 2, which stands for “to”. A screen reader says each format
+clearly, as in “pdf 2 htm”.</p>
+<pre><code>batcon pdf2htm
+batcon 2htm chapter*.*
+batcon docx2md -o C:\Reports\Markdown</code></pre>
+<ul>
+<li><strong>pdf2htm alone</strong> converts every .pdf file in the
+current folder to a web page.</li>
+<li><strong>2htm</strong> converts every file in the current folder,
+whatever its type; name files or a pattern after it to choose
+fewer.</li>
+<li><strong>Any pair works,</strong> such as pdf2xlsx or epub2txt, even
+where the word has no command of its own.</li>
+</ul>
+<p>To type the word without “batcon” in front, run
+<code>batcon /commands</code> once. It makes a small command for each
+conversion, such as pdf2htm.cmd and 2htm.cmd, in %LOCALAPPDATA%, and
+puts that folder on your Path. Open a new command prompt, and
+<code>pdf2htm</code> works by itself. Run it again after an update to
+add new conversions.</p>
+<h3 id="help-files-kindle-books-and-captions">Help files, Kindle books
+and captions</h3>
+<ul>
+<li><strong>Compiled help files and Kindle books</strong> (.chm, .mobi,
+.azw, .azw3, .lit and .pdb) convert to EPUB, a web page, Markdown, Word,
+plain text or PDF. BatCon can also make Kindle books, .mobi and .azw3,
+from EPUB, Word, web pages and Markdown. These need Calibre, which Setup
+offers as an optional component.</li>
+<li><strong>Captions</strong> (.vtt and .srt) convert to plain text,
+Markdown, a web page or Word as a readable transcript, without times or
+repeated lines. To keep every caption with its times, convert to .csv
+instead.</li>
+<li><strong>Jupyter notebooks and reStructuredText</strong> (.ipynb and
+.rst) convert with Pandoc.</li>
+</ul>
 <p>A switch may be written with a slash, a dash or two dashes, in any
 case. The older names, such as /to, /output, /force and /view, still
 work. The exit code is 0 when all went well, 1 when there was nothing to

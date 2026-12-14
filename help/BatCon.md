@@ -55,6 +55,26 @@ Each long switch is a name from the dialog, and each letter is that control's Al
 - **/list:** prints the formats every one of the named files can become, and converts nothing. With no files named, it says how to name them.
 - **-h, --help:** prints the usage.
 
+### Short commands, as KeyLine had them
+
+You can also name a conversion with one word: the two formats joined by the digit 2, which stands for "to". A screen reader says each format clearly, as in "pdf 2 htm".
+
+    batcon pdf2htm
+    batcon 2htm chapter*.*
+    batcon docx2md -o C:\Reports\Markdown
+
+- **pdf2htm alone** converts every .pdf file in the current folder to a web page.
+- **2htm** converts every file in the current folder, whatever its type; name files or a pattern after it to choose fewer.
+- **Any pair works,** such as pdf2xlsx or epub2txt, even where the word has no command of its own.
+
+To type the word without "batcon" in front, run `batcon /commands` once. It makes a small command for each conversion, such as pdf2htm.cmd and 2htm.cmd, in %LOCALAPPDATA%\BatCon\commands, and puts that folder on your Path. Open a new command prompt, and `pdf2htm` works by itself. Run it again after an update to add new conversions.
+
+### Help files, Kindle books and captions
+
+- **Compiled help files and Kindle books** (.chm, .mobi, .azw, .azw3, .lit and .pdb) convert to EPUB, a web page, Markdown, Word, plain text or PDF. BatCon can also make Kindle books, .mobi and .azw3, from EPUB, Word, web pages and Markdown. These need Calibre, which Setup offers as an optional component.
+- **Captions** (.vtt and .srt) convert to plain text, Markdown, a web page or Word as a readable transcript, without times or repeated lines. To keep every caption with its times, convert to .csv instead.
+- **Jupyter notebooks and reStructuredText** (.ipynb and .rst) convert with Pandoc.
+
 A switch may be written with a slash, a dash or two dashes, in any case. The older names, such as /to, /output, /force and /view, still work. The exit code is 0 when all went well, 1 when there was nothing to do or a switch was unknown, and 3 when some files failed.
 
 ## Where things are

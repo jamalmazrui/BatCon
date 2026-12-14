@@ -220,6 +220,8 @@ Source: "scripts\installCommon.cmd"; DestDir: "{app}\scripts"; Flags: ignorevers
 ; lines and the AI entries in [Run].
 ; BATCON CONVERTS, IT CALLS NO MODEL: Pandoc and the PDF tools in place of Ollama and a model,
 ; as in FileDir, whose entries these are.
+; CALIBRE (13 December 2026): compiled help files and Kindle books, as KeyLine converted them. Optional.
+Source: "scripts\installCalibre.cmd"; DestDir: "{app}\scripts"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "scripts\installPandoc.cmd"; DestDir: "{app}\scripts"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "scripts\installPdfTools.cmd"; DestDir: "{app}\scripts"; Flags: ignoreversion skipifsourcedoesntexist
 ; ffmpeg and Whisper (kit 1.84.0): sound for transcription and speech, and Whisper to transcribe.
@@ -250,6 +252,13 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\exec\{#AppExeName}"; WorkingD
 ; its alphabetical place in each group.
 
 ; ---- 1. Install, marked --------------------------------------------------------
+FileName: "{app}\scripts\installCalibre.cmd"; \
+  Parameters: "noPause"; \
+  WorkingDir: "{app}\scripts"; \
+  Description: "{code:labelCalibre}"; \
+  Check: homerFinishRuns and isInstallCalibre; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
+
 FileName: "{app}\scripts\installFfmpeg.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
@@ -293,6 +302,13 @@ FileName: "{app}\scripts\installWhisper.cmd"; \
   Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 ; ---- 2. Update, marked ---------------------------------------------------------
+FileName: "{app}\scripts\installCalibre.cmd"; \
+  Parameters: "noPause update"; \
+  WorkingDir: "{app}\scripts"; \
+  Description: "{code:labelCalibre}"; \
+  Check: homerFinishRuns and isUpdateCalibre; \
+  Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
+
 FileName: "{app}\scripts\installFfmpeg.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
@@ -336,6 +352,13 @@ FileName: "{app}\scripts\installWhisper.cmd"; \
   Flags: postinstall runascurrentuser waituntilterminated skipifdoesntexist
 
 ; ---- 3. Reinstall, unmarked ----------------------------------------------------
+FileName: "{app}\scripts\installCalibre.cmd"; \
+  Parameters: "noPause reinstall"; \
+  WorkingDir: "{app}\scripts"; \
+  Description: "{code:labelCalibre}"; \
+  Check: homerFinishRuns and isReinstallCalibre; \
+  Flags: postinstall runascurrentuser waituntilterminated unchecked skipifdoesntexist
+
 FileName: "{app}\scripts\installFfmpeg.cmd"; \
   Parameters: "noPause"; \
   WorkingDir: "{app}\scripts"; \
@@ -428,7 +451,7 @@ Type: files; Name: "{localappdata}\BatCon\*.inix"
 #include HomerDev + "\Templates\HomerComponents.iss"
 
 var
-  iFfmpeg, iPandoc, iPdfTools, iWhisper: Integer;
+  iCalibre, iFfmpeg, iPandoc, iPdfTools, iWhisper: Integer;
   sActions: String;
   sPriorVersion: String;
 
@@ -449,6 +472,8 @@ begin
   //  setup.exe /verysilent /defaults: every default taken, no screens (HomerComponents.iss).
   //  Alone, /defaults changes nothing and the log says so.
   if homerStartForDefaults() then begin Result := False; exit; end;
+  iCalibre := homerAdd('Calibre', 'calibre.calibre', 'ebook-convert',
+    '{pf}\Calibre2\ebook-convert.exe', 'converts help files and Kindle books', '');
   iPandoc := homerAdd('Pandoc', 'JohnMacFarlane.Pandoc', 'pandoc',
     '{pf}\Pandoc\pandoc.exe', 'converts documents between formats', 'Pandoc');
   // pip:pymupdf4llm, not winget's Python 3.13 (3 November 2026), as in HomerDev: the box compares the PDF package
@@ -533,6 +558,10 @@ end;
 //  The screen readers' four each (labelJaws, isInstallJaws ... labelNvda ...)
 //  come from HomerComponents.iss; writing them here too is a duplicate Inno
 //  refuses, as HomerView's build found on 8 October 2026.
+function labelCalibre(sParam: String): String;  begin Result := homerLabel(iCalibre); end;
+function isInstallCalibre(): Boolean;           begin Result := homerIs(iCalibre, 0); end;
+function isUpdateCalibre(): Boolean;            begin Result := homerIs(iCalibre, 1); end;
+function isReinstallCalibre(): Boolean;         begin Result := homerIs(iCalibre, 2); end;
 function labelPandoc(sParam: String): String;  begin Result := homerLabel(iPandoc); end;
 function isInstallPandoc(): Boolean;           begin Result := homerIs(iPandoc, 0); end;
 function isUpdatePandoc(): Boolean;            begin Result := homerIs(iPandoc, 1); end;
@@ -589,6 +618,7 @@ begin
   //  AI NOTE FOR CUSTOMIZING: one addAction per component and per model, in
   //  the same alphabetical order as the [Run] section.
   addAction(homerScreenReaderOutcome());
+  addAction(homerOutcomeLine(iCalibre));
   addAction(homerOutcomeLine(iFfmpeg));
   addAction(homerOutcomeLine(iPandoc));
   addAction(homerOutcomeLine(iPdfTools));

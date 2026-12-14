@@ -5,7 +5,7 @@
     <link>Tutorials.htm</link>
     <description>Spoken walks through BatCon, which converts many files at once between formats. Ten walks, each a few minutes, in the order a new person meets them.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 28 Nov 2026 21:48:43 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 23:01:55 +0000</lastBuildDate>
     <itunes:author>Jamal Mazrui</itunes:author>
     <itunes:explicit>false</itunes:explicit>
     <itunes:category text="Technology"/>
@@ -42,8 +42,8 @@
       <description>BatCon is open, and a folder holds a few PDF files. Full transcript: Tutorials.htm#0c-3-convert-pdfs-to-markdown</description>
       <link>Tutorials.htm#0c-3-convert-pdfs-to-markdown</link>
       <guid isPermaLink="false">homer-tutorial_3_convert_pdfs_to_markdown</guid>
-      <enclosure url="tutorials/3_Convert_PDFs_to_Markdown.mp3" length="1112897" type="audio/mpeg"/>
-      <itunes:duration>00:02:38</itunes:duration>
+      <enclosure url="tutorials/3_Convert_PDFs_to_Markdown.mp3" length="1103861" type="audio/mpeg"/>
+      <itunes:duration>00:02:37</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
     <item>
@@ -51,7 +51,7 @@
       <description>BatCon is open, and a CSV file is at hand. Full transcript: Tutorials.htm#0d-4-turn-a-table-into-a-workbook</description>
       <link>Tutorials.htm#0d-4-turn-a-table-into-a-workbook</link>
       <guid isPermaLink="false">homer-tutorial_4_turn_a_table_into_a_workbook</guid>
-      <enclosure url="tutorials/4_Turn_a_Table_into_a_Workbook.mp3" length="1245600" type="audio/mpeg"/>
+      <enclosure url="tutorials/4_Turn_a_Table_into_a_Workbook.mp3" length="1241631" type="audio/mpeg"/>
       <itunes:duration>00:02:53</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>

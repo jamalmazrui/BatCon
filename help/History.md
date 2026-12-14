@@ -1,5 +1,12 @@
 ﻿# BatCon History
 
+## 13 December 2026 -- KeyLine's words and conversions
+
+- **KeyLine's short commands work in BatCon.** `batcon pdf2htm` converts the .pdf files in the current folder to web pages, and `batcon 2htm` converts every file there. `batcon /commands` makes pdf2htm, 2htm and the rest into commands on your Path, so they work by themselves, as they did in KeyLine.
+- **Compiled help files and Kindle books convert,** through Calibre, which Setup now offers as an optional component. BatCon also makes Kindle books.
+- **Captions become readable transcripts.** A .vtt or .srt file converts to text, Markdown, a web page or Word without its times and repeated lines.
+- **Jupyter notebooks and reStructuredText convert,** through Pandoc.
+
 ## 10 December 2026, night -- Shift+F1 on a target format
 
 - **Shift+F1 on a target format says what it makes,** and the tools tried in order, for the first file of the source, such as "Makes a Word document, a .docx file, from each file, with Pandoc, or if that fails LibreOffice." BatCon needs HomerDev 1.441.0 to build.

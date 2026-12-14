@@ -26,8 +26,7 @@ Hear=Output directory: edit, C colon backslash Data
 
 [step]
 Say=Alt plus T, Tango, goes to Target format. The list is in alphabetical order, so the letter E lands first on EPUB book, and E again on Excel workbook.
-Key=Alt+T
-Key=E
+Before=Alt+T, E
 Key=E
 Hear=Excel workbook (xlsx)
 
